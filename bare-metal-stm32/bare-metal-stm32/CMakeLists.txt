@@ -34,7 +34,10 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/files.cmake)
 target_sources(${PROJECT_NAME} PRIVATE
   # User defined sources
   ${CMSIS_ROOT}/Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/system_stm32f4xx.c
-)
+  Core/Src/EXTIT.c
+)#include <stdint.h>
+#include "stm32f411xe.h"
+#include "stm32f4xx.h"
 
 # Add include directories
 target_include_directories(${PROJECT_NAME} PRIVATE

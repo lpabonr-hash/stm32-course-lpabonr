@@ -39,9 +39,9 @@ void init_gpio(void)
     //encender la señal de reloj para el puerto A
     RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN; // Enable GPIOA clock
     //configurar el PIN A5 como salida push_pull
-    GPIOA->MODER &= ~(0b11 << GPIO_MODER_MODER5_Pos); // limpiar la posicion
-    GPIOA->MODER |= (0b01 << GPIO_MODER_MODER5_Pos); // configurar como salida
-    GPIOA->OTYPER &= ~(GPIO_OTYPER_OT5); // Limpiar la posicion 5
+    GPIOA->MODER &= ~(0b11 << GPIO_MODER_MODE5_Pos); // Limpiamos la posicion 5
+    GPIOA->MODER |= (0b01 << GPIO_MODER_MODE5_Pos);
+    GPIOA->OTYPER &= ~(0b1 << GPIO_OTYPER_OT5_Pos); // Configuramos el pin como push-pull
     GPIOA->OSPEEDR &= ~(0b11 << GPIO_OSPEEDR_OSPEED5_Pos); // Limpiamos la posicion 5
     GPIOA->OSPEEDR |= (0b10 << GPIO_OSPEEDR_OSPEED5_Pos); // Configuramos la velocidad a alta
     GPIOA->PUPDR &= ~(0b11 << GPIO_PUPDR_PUPD5_Pos); // Limpiamos la posicion 5
